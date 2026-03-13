@@ -80,6 +80,23 @@
             }
         })
     </script>
+<style>
+    /* Target mobile screens (tablets and phones) */
+    @media screen and (max-width: 768px) {
+        header .container {
+            position: relative; /* Makes sure the logo centers relative to the header */
+        }
+        
+        header .branch {
+            position: absolute !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            display: block;
+            /* Adjust top value if the logo sits too high or low */
+            /* top: 10px; */ 
+        }
+    }
+</style>
 </head>
 <body>
 

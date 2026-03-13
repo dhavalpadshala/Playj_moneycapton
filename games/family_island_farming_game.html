@@ -79,6 +79,23 @@
             }
         })
     </script>
+<style>
+    /* Target mobile screens (tablets and phones) */
+    @media screen and (max-width: 768px) {
+        header .container {
+            position: relative; /* Makes sure the logo centers relative to the header */
+        }
+        
+        header .branch {
+            position: absolute !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            display: block;
+            /* Adjust top value if the logo sits too high or low */
+            /* top: 10px; */ 
+        }
+    }
+</style>
 </head>
 <body>
 
@@ -191,13 +208,7 @@
                                     </nav>
             </div>
         </div>
-        <div class="search_pat">
-            <form action="https://playgame.moneycapton.com/search/" method="get">
-                <input type="text" placeholder="Search" name="key" autocomplete="off"
-                       onfocus="document.querySelector('.search_pat').classList.add('active')"
-                       onblur="document.querySelector('.search_pat').classList.remove('active')">
-                <button type="submit"><i class="iconfont icon-Search"></i></button>
-            </form>
+       
 <!--            <nav class="search_recommend">-->
 <!--                -->
 <!--                <a href="/serach/?key=Game">Game</a>-->
@@ -215,8 +226,7 @@
 <!--                <a href="/serach/?key=True_Skate">True_Skate</a>-->
 <!--                -->
 <!--            </nav>-->
-        </div>
-        <a class="mobile_search_btn" href="javascript:;"></a>
+          
     </div>
 </header>
 
