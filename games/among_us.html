@@ -888,77 +888,106 @@ function showTip(url, type) {
     .gift-icon-wrap { width: 52px; height: 52px; font-size: 24px; }
   }
 </style>
-
-<!-- ============================================
-  SCRIPT — same logic as working ChatGPT version
-============================================ -->
 <script>
-  let rewardedSlot;
-  const hideAfterRewardKey = 'reward_hide_count';
+/* ============================
+   CONFIG
+============================ */
+const AD_UNIT = '/23067166619/REWARD'; // your ad unit
+const HIDE_PAGE_COUNT = 3;
 
-  window.googletag = window.googletag || { cmd: [] };
+/* ============================
+   STORAGE KEYS
+============================ */
+const STORAGE_HIDE = "reward_hide_pages";
 
-  googletag.cmd.push(function() {
-    rewardedSlot = googletag.defineOutOfPageSlot(
-      '/23067166619/REWARD',
-      googletag.enums.OutOfPageFormat.REWARDED
-    );
-    if (rewardedSlot) {
-      rewardedSlot.addService(googletag.pubads());
-    }
+/* ============================
+   ELEMENTS
+============================ */
+const rewardBtn = document.getElementById("rewardButton");
+const loader = document.getElementById("rewardLoader");
+const popup = document.getElementById("rewardPopup");
 
-    // REQUIRED — ad ready, make it visible
-    googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
-      hideLoader();
-      event.makeRewardedVisible();
-    });
+let rewardedSlot;
+window.googletag = window.googletag || {cmd: []};
 
-    // Ad closed (watched OR skipped) — same as ChatGPT script
-    googletag.pubads().addEventListener('rewardedSlotClosed', function() {
-      afterRewardShown();
-    });
+/* ============================
+   PAGE VISIT CONTROL
+============================ */
+let hidePages = parseInt(localStorage.getItem(STORAGE_HIDE)) || 0;
 
-    googletag.enableServices();
-  });
+if (hidePages > 0) {
+  rewardBtn.style.display = "none";
+  hidePages--;
+  localStorage.setItem(STORAGE_HIDE, hidePages);
+}
 
-  /* ---------- PAGE VISIT LOGIC ---------- */
-  let hideCount = parseInt(localStorage.getItem(hideAfterRewardKey)) || 0;
-  if (hideCount > 0) {
-    hideCount--;
-    localStorage.setItem(hideAfterRewardKey, hideCount);
-    document.getElementById('rewardButton').style.display = 'none';
+/* ============================
+   GPT REWARDED
+============================ */
+googletag.cmd.push(function () {
+
+  rewardedSlot = googletag.defineOutOfPageSlot(
+    AD_UNIT,
+    googletag.enums.OutOfPageFormat.REWARDED
+  );
+
+  if (rewardedSlot) {
+    rewardedSlot.addService(googletag.pubads());
   }
 
-  /* ---------- BUTTON CLICK ---------- */
-  document.getElementById('rewardButton').addEventListener('click', function() {
-    showLoader();
-    googletag.cmd.push(function() {
-      googletag.display(rewardedSlot);
-    });
-  });
-
-  /* ---------- HELPERS ---------- */
-  function showLoader() {
-    document.getElementById('rewardLoader').style.display = 'flex';
-  }
-  function hideLoader() {
-    document.getElementById('rewardLoader').style.display = 'none';
-  }
-
-  /* ---------- AFTER AD CLOSES ---------- */
-  function afterRewardShown() {
+  // AD READY
+  googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
     hideLoader();
-    // Hide button for next 3 page visits
-    localStorage.setItem(hideAfterRewardKey, 3);
-    document.getElementById('rewardButton').style.display = 'none';
-    // Show reward popup
-    document.getElementById('rewardPopup').style.display = 'flex';
-    // 👉 Add your reward logic here e.g. giveCoins(50)
-  }
+    event.makeRewardedVisible();
+  });
 
-  function closeRewardPopup() {
-    document.getElementById('rewardPopup').style.display = 'none';
-  }
+  // AD CLOSED
+  googletag.pubads().addEventListener('rewardedSlotClosed', function() {
+    onRewardCompleted();
+  });
+
+  googletag.enableServices();
+});
+
+/* ============================
+   CLICK
+============================ */
+rewardBtn.addEventListener("click", function(){
+
+  showLoader();
+
+  googletag.cmd.push(function () {
+    googletag.display(rewardedSlot);
+  });
+
+});
+
+/* ============================
+   FUNCTIONS
+============================ */
+function showLoader(){
+  loader.style.display = "flex";
+}
+
+function hideLoader(){
+  loader.style.display = "none";
+}
+
+function onRewardCompleted(){
+
+  // hide button
+  rewardBtn.style.display = "none";
+
+  // hide for next 3 page visits
+  localStorage.setItem(STORAGE_HIDE, HIDE_PAGE_COUNT);
+
+  // show popup
+  popup.style.display = "flex";
+}
+
+function closeRewardPopup(){
+  popup.style.display = "none";
+}
 </script>
         <div class="aside_pat">
             <h2><a href="../more/3.html">Hot Games <i class="iconfont icon-youjiantou"></i></a></h2>
