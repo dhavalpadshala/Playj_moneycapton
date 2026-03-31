@@ -755,10 +755,10 @@ function showTip(url, type) {
 <!-- ============================================
   GIFT BUTTON
 ============================================ -->
-<button id="rewardButton" aria-label="Earn Reward">
-  <div class="gift-icon-wrap">🎁</div>
-  <span class="gift-label">Earn Reward</span>
-</button>
+<div id="rewardButton" class="reward-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+    <div>Earn Reward</div>
+</div>
 
 <!-- ============================================
   LOADER OVERLAY
@@ -889,104 +889,88 @@ function showTip(url, type) {
   }
 </style>
 <script>
-/* ============================
-   CONFIG
-============================ */
-const AD_UNIT = '/23067166619/REWARD'; // your ad unit
-const HIDE_PAGE_COUNT = 3;
+let rewardedSlot;
+let hideVisitsKey = "reward_hide_visits";
+let HIDE_VISITS = 2;
 
-/* ============================
-   STORAGE KEYS
-============================ */
-const STORAGE_HIDE = "reward_hide_pages";
-
-/* ============================
-   ELEMENTS
-============================ */
 const rewardBtn = document.getElementById("rewardButton");
 const loader = document.getElementById("rewardLoader");
 const popup = document.getElementById("rewardPopup");
 
-let rewardedSlot;
-window.googletag = window.googletag || {cmd: []};
+/* -------------------------------
+   Page visit logic
+--------------------------------*/
+let hideVisits = parseInt(localStorage.getItem(hideVisitsKey)) || 0;
 
-/* ============================
-   PAGE VISIT CONTROL
-============================ */
-let hidePages = parseInt(localStorage.getItem(STORAGE_HIDE)) || 0;
-
-if (hidePages > 0) {
-  rewardBtn.style.display = "none";
-  hidePages--;
-  localStorage.setItem(STORAGE_HIDE, hidePages);
+if (hideVisits > 0) {
+    rewardBtn.style.display = "none";
+    hideVisits--;
+    localStorage.setItem(hideVisitsKey, hideVisits);
 }
 
-/* ============================
-   GPT REWARDED
-============================ */
+/* -------------------------------
+   Google rewarded ads
+--------------------------------*/
+window.googletag = window.googletag || {cmd: []};
+
 googletag.cmd.push(function () {
 
-  rewardedSlot = googletag.defineOutOfPageSlot(
-    AD_UNIT,
-    googletag.enums.OutOfPageFormat.REWARDED
-  );
+    rewardedSlot = googletag.defineOutOfPageSlot(
+        '/23067166619/REWARD',
+        googletag.enums.OutOfPageFormat.REWARDED
+    );
 
-  if (rewardedSlot) {
-    rewardedSlot.addService(googletag.pubads());
-  }
+    if (rewardedSlot) {
+        rewardedSlot.addService(googletag.pubads());
+    }
 
-  // AD READY
-  googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
-    hideLoader();
-    event.makeRewardedVisible();
-  });
+    googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
+        hideLoader();
+        event.makeRewardedVisible();
+    });
 
-  // AD CLOSED
-  googletag.pubads().addEventListener('rewardedSlotClosed', function() {
-    onRewardCompleted();
-  });
+    googletag.pubads().addEventListener('rewardedSlotClosed', function() {
+        onRewardFinished();
+    });
 
-  googletag.enableServices();
+    googletag.enableServices();
 });
 
-/* ============================
-   CLICK
-============================ */
+/* -------------------------------
+   Click
+--------------------------------*/
 rewardBtn.addEventListener("click", function(){
 
-  showLoader();
+    showLoader();
 
-  googletag.cmd.push(function () {
-    googletag.display(rewardedSlot);
-  });
+    googletag.cmd.push(function () {
+        googletag.display(rewardedSlot);
+    });
 
 });
 
-/* ============================
-   FUNCTIONS
-============================ */
+/* -------------------------------
+   Functions
+--------------------------------*/
 function showLoader(){
-  loader.style.display = "flex";
+    loader.style.display = "flex";
 }
 
 function hideLoader(){
-  loader.style.display = "none";
+    loader.style.display = "none";
 }
 
-function onRewardCompleted(){
+function onRewardFinished(){
 
-  // hide button
-  rewardBtn.style.display = "none";
+    rewardBtn.style.display = "none";
 
-  // hide for next 3 page visits
-  localStorage.setItem(STORAGE_HIDE, HIDE_PAGE_COUNT);
+    localStorage.setItem(hideVisitsKey, HIDE_VISITS);
 
-  // show popup
-  popup.style.display = "flex";
+    popup.style.display = "flex";
 }
 
 function closeRewardPopup(){
-  popup.style.display = "none";
+    popup.style.display = "none";
 }
 </script>
         <div class="aside_pat">
