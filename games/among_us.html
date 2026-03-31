@@ -883,7 +883,7 @@ function showTip(url, type) {
 </style>
 
 <script>
-  let rewardedSlot  = null;
+   let rewardedSlot   = null;
   let adsThisSession = 0;
   let cooldownTimer  = null;
 
@@ -898,25 +898,25 @@ function showTip(url, type) {
     googletag.pubads().enableSingleRequest();
     googletag.enableServices();
 
-    // ✅ Ad fully watched — grant reward
-    googletag.pubads().addEventListener('rewardedSlotGranted', function() {
+    // ✅ REQUIRED — ad is loaded & ready, now make it visible
+    googletag.pubads().addEventListener('rewardedSlotReady', function(e) {
       hideLoader();
+      e.makeRewardedVisible(); // tells GAM to show the ad fullscreen
+    });
+
+    // ✅ User watched full ad — grant reward
+    googletag.pubads().addEventListener('rewardedSlotGranted', function() {
       adsThisSession++;
       document.getElementById('popup-msg').textContent = REWARD_MSG;
       document.getElementById('reward-popup').style.display = 'flex';
-      // 👉 Add your custom reward logic here
+      // 👉 Your reward logic here e.g. giveCoins(50)
     });
 
-    // ❌ Ad closed without finishing
+    // ✅ User closed ad (watched or skipped)
     googletag.pubads().addEventListener('rewardedSlotClosed', function() {
       hideLoader();
-      if (adsThisSession < MAX_ADS) startCooldown();
-      else hideButtonPermanently();
-    });
-
-    // Ad ready to display — hide loader, show ad
-    googletag.pubads().addEventListener('slotRenderEnded', function(e) {
-      if (e.slot === rewardedSlot) hideLoader();
+      if (adsThisSession >= MAX_ADS) hideButtonPermanently();
+      else startCooldown();
     });
   });
 
@@ -941,7 +941,7 @@ function showTip(url, type) {
   function startCooldown() {
     if (adsThisSession >= MAX_ADS) { hideButtonPermanently(); return; }
     let secs = COOLDOWN_SECS;
-    const circumference = 163;
+    const circ = 163;
     document.getElementById('reward-btn').style.display    = 'none';
     document.getElementById('cooldown-wrap').style.display = 'flex';
     document.getElementById('cooldown-num').textContent    = secs;
@@ -950,8 +950,8 @@ function showTip(url, type) {
     cooldownTimer = setInterval(function() {
       secs--;
       document.getElementById('cooldown-num').textContent = secs;
-      const offset = circumference * (1 - secs / COOLDOWN_SECS);
-      document.getElementById('ring-fill').style.strokeDashoffset = offset;
+      document.getElementById('ring-fill').style.strokeDashoffset =
+        circ * (1 - secs / COOLDOWN_SECS);
       if (secs <= 0) {
         clearInterval(cooldownTimer);
         document.getElementById('cooldown-wrap').style.display = 'none';
