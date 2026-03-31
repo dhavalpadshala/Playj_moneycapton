@@ -887,6 +887,68 @@ function showTip(url, type) {
     }
     .gift-icon-wrap { width: 52px; height: 52px; font-size: 24px; }
   }
+  .reward-btn{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    text-align: center;
+}
+
+/* Gift icon */
+.reward-btn img{
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    padding: 10px;
+    box-shadow: 0 6px 18px rgba(239,68,68,0.35);
+    animation: rewardPulse 2s infinite;
+}
+
+/* Text */
+.reward-btn div{
+    font-size: 11px;
+    font-weight: 700;
+    color: #f59e0b;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+/* Animation */
+@keyframes rewardPulse{
+    0%,100%{
+        transform: scale(1);
+        box-shadow: 0 6px 18px rgba(239,68,68,0.35);
+    }
+    50%{
+        transform: scale(1.08);
+        box-shadow: 0 8px 26px rgba(239,68,68,0.6);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px){
+    .reward-btn{
+        bottom: 18px;
+        right: 18px;
+    }
+
+    .reward-btn img{
+        width: 52px;
+        height: 52px;
+    }
+
+    .reward-btn div{
+        font-size: 10px;
+    }
+}
 </style>
 <script>
 let rewardedSlot;
