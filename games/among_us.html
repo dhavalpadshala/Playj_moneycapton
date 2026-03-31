@@ -755,10 +755,10 @@ function showTip(url, type) {
 <!-- ============================================
   GIFT BUTTON
 ============================================ -->
-<div id="rewardButton" class="reward-btn">
-    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
-    <div>Earn Reward</div>
-</div>
+<button id="rewardButton" aria-label="Earn Reward">
+  <div class="gift-icon-wrap"><img src="https://s13.gifyu.com/images/bmO0C.gif" width="225px"> </div>
+  
+</button>
 
 <!-- ============================================
   LOADER OVERLAY
@@ -786,169 +786,80 @@ function showTip(url, type) {
   STYLES
 ============================================ -->
 <style>
-  #rewardButton {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 9999;
-    padding: 0;
-  }
-  .gift-icon-wrap {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    animation: giftpulse 2s infinite;
-  }
-  .gift-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: #f59e0b;
-    white-space: nowrap;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-  }
-  @keyframes giftpulse {
-    0%,100% { box-shadow: 0 4px 16px rgba(239,68,68,0.4); transform: scale(1); }
-    50%      { box-shadow: 0 4px 28px rgba(239,68,68,0.7); transform: scale(1.08); }
-  }
-  #rewardLoader {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    z-index: 99998;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .spinner {
-    width: 48px;
-    height: 48px;
-    border: 3px solid rgba(255,255,255,0.15);
-    border-top-color: #f59e0b;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  .loader-text { color: #fff; font-size: 14px; opacity: 0.8; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  #rewardPopup {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.78);
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    box-sizing: border-box;
-  }
-  .popup-box {
-    background: #fff;
-    border-radius: 16px;
-    padding: 36px 28px;
-    width: 100%;
-    max-width: 300px;
-    text-align: center;
-    box-sizing: border-box;
-  }
-  .popup-box .trophy { font-size: 48px; margin-bottom: 12px; }
-  .popup-box h2 { margin: 0 0 8px; font-size: 20px; color: #111; }
-  .popup-box p  { margin: 0 0 20px; color: #666; font-size: 14px; }
-  .claim-btn {
-    background: #f59e0b;
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 14px 28px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    width: 100%;
-  }
-
-  /* Mobile safe area fix */
-  @media (max-width: 480px) {
-    #rewardButton {
-      bottom: max(16px, env(safe-area-inset-bottom, 16px));
-      right: 16px;
-    }
-    .gift-icon-wrap { width: 52px; height: 52px; font-size: 24px; }
-  }
-  .reward-btn{
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    z-index: 9999;
-    text-align: center;
+ #rewardButton {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+  padding: 0;
 }
 
 /* Gift icon */
-.reward-btn img{
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    padding: 10px;
-    box-shadow: 0 6px 18px rgba(239,68,68,0.35);
-    animation: rewardPulse 2s infinite;
+.gift-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  animation: giftpulse 1.8s ease-in-out infinite;
+  box-shadow: 0 8px 22px rgba(239,68,68,0.45);
 }
 
 /* Text */
-.reward-btn div{
-    font-size: 11px;
-    font-weight: 700;
-    color: #f59e0b;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+.gift-label {
+    margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: black;
+  letter-spacing: .4px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ 
 }
 
-/* Animation */
-@keyframes rewardPulse{
-    0%,100%{
-        transform: scale(1);
-        box-shadow: 0 6px 18px rgba(239,68,68,0.35);
-    }
-    50%{
-        transform: scale(1.08);
-        box-shadow: 0 8px 26px rgba(239,68,68,0.6);
-    }
+/* Pulse animation */
+@keyframes giftpulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px rgba(239,68,68,0.45);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 12px 30px rgba(239,68,68,0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px rgba(239,68,68,0.45);
+  }
 }
 
 /* Mobile */
-@media (max-width: 480px){
-    .reward-btn{
-        bottom: 18px;
-        right: 18px;
-    }
+@media (max-width: 480px) {
+  #rewardButton {
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    right: 16px;
+  }
 
-    .reward-btn img{
-        width: 52px;
-        height: 52px;
-    }
+  .gift-icon-wrap {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
 
-    .reward-btn div{
-        font-size: 10px;
-    }
+  .gift-label {
+    font-size: 11px;
+  }
 }
+
 </style>
 <script>
 let rewardedSlot;
