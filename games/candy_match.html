@@ -64,6 +64,62 @@
   gtag('event', 'conversion', {'send_to': 'AW-17944299654/2IjbCPeNnvYbEIaRwexC'});
 </script>
 
+<script>
+ function handleReward(event){
+    event.preventDefault();
+
+    var url = event.currentTarget.href;
+    var type = url.includes("apple") ? "apple" : "google";
+
+    reward(url, type);
+
+    return false;
+}
+
+function reward(url, type) {
+
+    document.querySelector(".body-loading").style.display = "flex";
+    document.querySelector(".loader").style.display = "block";
+    document.querySelector(".tooltip").style.display = "none";
+
+    setTimeout(function(){
+        showTip(url, type);
+    }, 3000); // 3 sec delay
+}
+
+function showTip(url, type) {
+
+    document.querySelector(".loader").style.display = "none";
+    document.querySelector(".tooltip").style.display = "block";
+
+    let text = type === "apple" ? "App Store" : "Google Play";
+    document.querySelector(".tooltip .tooltip-text span").innerHTML = text;
+
+        document.querySelector(".tooltip-button-continue").href = url;
+        document
+            .querySelector(".tooltip-button-cancel")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+                window.location.reload();
+            });
+        document
+            .querySelector(".tooltip-button-continue")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+            });
+
+           
+        try{
+         gtag('event', 'conversion', {'send_to': 'AW-17944299654/rR7TCOCB_pIcEIaRwexC'});
+
+        }catch(e){
+          console.log(e);
+        }
+
+        
+}
+</script>
+
     <script>
         var layRate = null;
         layui.use(['rate'], function () {
@@ -339,7 +395,25 @@
                 </dl>
             </li>
         </ul>
-        <div class="get_game">
+                <div class="body-loading" style="display:none;">
+          <div class="loader"></div>
+
+          <div class="tooltip" style="display:none;">
+            <div class="tooltip-text">
+              <p>Coming soon to the <span>xxxxxx</span></p>
+              <p>Are you sure you want to continue?</p>
+            </div>
+
+            <div class="tooltip-button">
+              <div class="tooltip-button-cancel">CANCEL</div>
+              <a class="tooltip-button-continue" target="_blank">CONTINUE</a>
+            </div>
+          </div>
+        </div>
+<style>
+.body-loading{position:fixed;top:0;left:0;width:100%;height:100%;background:#000000cc;display:flex;justify-content:center;align-items:center;z-index:9999;flex-direction:column}.loader{width:60px;height:60px;border:6px solid #eee;border-top:6px solid #2196f3;border-radius:50%;animation:1s linear infinite spin}@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.tooltip{background:#fff;padding:20px;border-radius:10px;text-align:center;width:300px;margin-top:20px}.tooltip-button{display:flex;justify-content:space-between;margin-top:15px}.tooltip-button-cancel{padding:10px 20px;background:#ccc;cursor:pointer}.tooltip-button-continue{padding:10px 20px;background:#4caf50;color:#fff;text-decoration:none}
+</style>
+<div class="get_game">
             <h2>Get The Game</h2>
             <nav>
                                 <a href="../play/candy_match.html"><i class="iconfont icon-games"></i> <span>Play Now</span></a>

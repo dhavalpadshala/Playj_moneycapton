@@ -64,6 +64,62 @@ a
   gtag('event', 'conversion', {'send_to': 'AW-17944299654/2IjbCPeNnvYbEIaRwexC'});
 </script>
 
+<script>
+ function handleReward(event){
+    event.preventDefault();
+
+    var url = event.currentTarget.href;
+    var type = url.includes("apple") ? "apple" : "google";
+
+    reward(url, type);
+
+    return false;
+}
+
+function reward(url, type) {
+
+    document.querySelector(".body-loading").style.display = "flex";
+    document.querySelector(".loader").style.display = "block";
+    document.querySelector(".tooltip").style.display = "none";
+
+    setTimeout(function(){
+        showTip(url, type);
+    }, 3000); // 3 sec delay
+}
+
+function showTip(url, type) {
+
+    document.querySelector(".loader").style.display = "none";
+    document.querySelector(".tooltip").style.display = "block";
+
+    let text = type === "apple" ? "App Store" : "Google Play";
+    document.querySelector(".tooltip .tooltip-text span").innerHTML = text;
+
+        document.querySelector(".tooltip-button-continue").href = url;
+        document
+            .querySelector(".tooltip-button-cancel")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+                window.location.reload();
+            });
+        document
+            .querySelector(".tooltip-button-continue")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+            });
+
+           
+        try{
+         gtag('event', 'conversion', {'send_to': 'AW-17944299654/rR7TCOCB_pIcEIaRwexC'});
+
+        }catch(e){
+          console.log(e);
+        }
+
+        
+}
+</script>
+
     <script>
         var layRate = null;
         layui.use(['rate'], function () {
