@@ -861,6 +861,116 @@ function showTip(url, type) {
         </div>
     </div>
 </footer>
+<button id="rewardButton" aria-label="Earn Reward">
+  <div class="gift-icon-wrap"><img src="https://s13.gifyu.com/images/bmO0C.gif" width="225px"> </div>
+  
+</button>
+
+<div id="rewardLoader" style="display: none;">
+  <div class="spinner"></div>
+  <div class="loader-text">Loading your ad...</div>
+</div>
+
+<div id="rewardPopup" style="display: none;">
+  <div class="popup-box">
+    <div class="trophy">🏆</div>
+    <h2>Reward Unlocked!</h2>
+    <p>🎁 You earned a bonus! Come back soon for more.</p>
+    <button onclick="closeRewardPopup()" class="claim-btn">
+      Awesome, thanks!
+    </button>
+  </div>
+</div>
+
+
+<style>
+#rewardButton{position:fixed;bottom:43px;right:27px;display:flex;flex-direction:column;align-items:center;gap:6px;background:0 0;border:none;cursor:pointer;z-index:9999;padding:0}.gift-icon-wrap{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:26px;animation:1.8s ease-in-out infinite giftpulse;box-shadow:0 8px 22px rgba(239,68,68,.45)}.gift-label{margin-top:5px;font-size:12px;font-weight:600;color:#000;letter-spacing:.4px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}@keyframes giftpulse{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(239,68,68,.45)}50%{transform:scale(1.12);box-shadow:0 12px 30px rgba(239,68,68,.7)}}@media (max-width:480px){#rewardButton{bottom:max(35px,env(safe-area-inset-bottom,35px));right:24px}.gift-icon-wrap{width:50px;height:50px;font-size:22px}.gift-label{font-size:11px}}
+</style>
+<script>
+let rewardedSlot;
+let hideVisitsKey = "reward_hide_visits";
+let HIDE_VISITS = 2;
+
+const rewardBtn = document.getElementById("rewardButton");
+const loader = document.getElementById("rewardLoader");
+const popup = document.getElementById("rewardPopup");
+
+/* -------------------------------
+   Page visit logic
+--------------------------------*/
+let hideVisits = parseInt(localStorage.getItem(hideVisitsKey)) || 0;
+
+if (hideVisits > 0) {
+    rewardBtn.style.display = "none";
+    hideVisits--;
+    localStorage.setItem(hideVisitsKey, hideVisits);
+}
+
+/* -------------------------------
+   Google rewarded ads
+--------------------------------*/
+window.googletag = window.googletag || {cmd: []};
+
+googletag.cmd.push(function () {
+
+    rewardedSlot = googletag.defineOutOfPageSlot(
+        '/23067166619/REWARD',
+        googletag.enums.OutOfPageFormat.REWARDED
+    );
+
+    if (rewardedSlot) {
+        rewardedSlot.addService(googletag.pubads());
+    }
+
+    googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
+        hideLoader();
+        event.makeRewardedVisible();
+    });
+
+    googletag.pubads().addEventListener('rewardedSlotClosed', function() {
+        onRewardFinished();
+    });
+
+    googletag.enableServices();
+});
+
+/* -------------------------------
+   Click
+--------------------------------*/
+rewardBtn.addEventListener("click", function(){
+
+    showLoader();
+
+    googletag.cmd.push(function () {
+        googletag.display(rewardedSlot);
+    });
+
+});
+
+/* -------------------------------
+   Functions
+--------------------------------*/
+function showLoader(){
+    loader.style.display = "flex";
+}
+
+function hideLoader(){
+    loader.style.display = "none";
+}
+
+function onRewardFinished(){
+
+    rewardBtn.style.display = "none";
+
+    localStorage.setItem(hideVisitsKey, HIDE_VISITS);
+
+    popup.style.display = "flex";
+}
+
+function closeRewardPopup(){
+    popup.style.display = "none";
+}
+</script>
 
 
 <div id="nav_mask">
