@@ -763,7 +763,7 @@ function showTip(url, type) {
 <!-- ============================================
   LOADER OVERLAY
 ============================================ -->
-<div id="rewardLoader">
+<div id="rewardLoader" style="display: none;">
   <div class="spinner"></div>
   <div class="loader-text">Loading your ad...</div>
 </div>
@@ -771,7 +771,7 @@ function showTip(url, type) {
 <!-- ============================================
   REWARD POPUP (shown after ad closes)
 ============================================ -->
-<div id="rewardPopup">
+<div id="rewardPopup" style="display: none;">
   <div class="popup-box">
     <div class="trophy">🏆</div>
     <h2>Reward Unlocked!</h2>
@@ -845,8 +845,8 @@ function showTip(url, type) {
 /* Mobile */
 @media (max-width: 480px) {
   #rewardButton {
-    bottom: max(16px, env(safe-area-inset-bottom, 16px));
-    right: 16px;
+    bottom: max(25px, env(safe-area-inset-bottom, 25px));
+    right: 24px;
   }
 
   .gift-icon-wrap {
