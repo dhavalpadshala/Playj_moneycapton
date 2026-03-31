@@ -393,20 +393,20 @@ function showTip(url, type) {
     let text = type === "apple" ? "App Store" : "Google Play";
     document.querySelector(".tooltip .tooltip-text span").innerHTML = text;
 
-    var continueBtn = document.querySelector(".tooltip-button-continue");
-    var cancelBtn = document.querySelector(".tooltip-button-cancel");
+        document.querySelector(".tooltip-button-continue").href = url;
+        document
+            .querySelector(".tooltip-button-cancel")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+                window.location.reload();
+            });
+        document
+            .querySelector(".tooltip-button-continue")
+            .addEventListener("click", function () {
+                document.querySelector(".body-loading").style.display = "none";
+            });
 
-    continueBtn.href = url;
-
-    // cancel
-    cancelBtn.onclick = function(){
-        document.querySelector(".body-loading").style.display = "none";
-    };
-
-    // continue
-    continueBtn.onclick = function(){
-
-        
+           
         try{
          gtag('event', 'conversion', {'send_to': 'AW-17944299654/rR7TCOCB_pIcEIaRwexC'});
 
@@ -414,11 +414,7 @@ function showTip(url, type) {
           console.log(e);
         }
 
-        document.querySelector(".body-loading").style.display = "none";
-
         
-
-    };
 }
         </script>
         <div class="body-loading" style="display:none;">
