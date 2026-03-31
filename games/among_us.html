@@ -752,15 +752,11 @@ function showTip(url, type) {
                 </script>
             </div>
         </div>
-<!-- ============================= -->
-<!-- Reward Button -->
-<!-- ============================= -->
 <div id="rewardButton" class="reward-btn">
     <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
     <div>Earn Reward</div>
 </div>
 
-<!-- Loader -->
 <div id="rewardLoader" class="reward-loader">
     <div class="spinner"></div>
     <p>Loading Reward...</p>
@@ -784,7 +780,6 @@ function showTip(url, type) {
 }
 .reward-btn img{
     width: 36px;
-    margin-bottom: 3px;
 }
 .reward-loader{
     position: fixed;
@@ -834,6 +829,13 @@ googletag.cmd.push(function () {
         rewardedSlot.addService(googletag.pubads());
     }
 
+    // REQUIRED READY EVENT
+    googletag.pubads().addEventListener('rewardedSlotReady', function(event) {
+        hideLoader();
+        event.makeRewardedVisible();
+    });
+
+    // WHEN USER GETS REWARD
     googletag.pubads().addEventListener('rewardedSlotClosed', function() {
         onRewardEarned();
     });
@@ -852,9 +854,9 @@ document.getElementById("rewardButton").addEventListener("click", function(){
 
     showLoader();
 
-    setTimeout(function(){
-        loadRewardedAd();
-    }, 1500);
+    googletag.cmd.push(function () {
+        googletag.display(rewardedSlot);
+    });
 
 });
 
@@ -866,15 +868,7 @@ function hideLoader(){
     document.getElementById("rewardLoader").style.display = "none";
 }
 
-function loadRewardedAd(){
-    googletag.cmd.push(function () {
-        googletag.display(rewardedSlot);
-    });
-}
-
 function onRewardEarned(){
-
-    hideLoader();
 
     rewardCount++;
 
