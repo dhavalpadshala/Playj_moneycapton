@@ -752,6 +752,101 @@ function showTip(url, type) {
                 </script>
             </div>
         </div>
+<!-- ================================
+  REPLACE THESE 3 VALUES
+================================ -->
+<script>
+  const GAM_NETWORK_CODE = '23067166619';   // e.g. '12345678'
+  const GAM_AD_UNIT      = '/23067166619/REWARD'; // e.g. '/12345678/rewarded_game'
+  const REWARD_MESSAGE   = '🎁 Cogratulation! You earned a bonus point!'; // shown after ad completes
+</script>
+
+<!-- Sticky Reward Button -->
+<button id="reward-btn" onclick="showRewardedAd()" style="
+  position:fixed; bottom:24px; right:24px;
+  background:linear-gradient(135deg,#f59e0b,#ef4444);
+  color:#fff; border:none; border-radius:50px;
+  padding:14px 22px; font-size:15px; font-weight:600;
+  cursor:pointer; display:flex; align-items:center;
+  gap:8px; z-index:9999; box-shadow:0 4px 20px rgba(239,68,68,0.4);
+  animation:rpulse 2s infinite; font-family:inherit;">
+  🎁 Earn Reward
+</button>
+
+<!-- Reward Granted Popup -->
+<div id="reward-popup" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.75); z-index:99999;
+  align-items:center; justify-content:center; font-family:inherit;">
+  <div style="background:#fff; border-radius:16px; padding:36px 28px;
+    width:280px; text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px">🏆</div>
+    <h2 style="margin:0 0 8px;font-size:20px">Reward Unlocked!</h2>
+    <p id="popup-msg" style="margin:0 0 20px;color:#666"></p>
+    <button onclick="closePopup()" style="
+      background:#f59e0b;color:#fff;border:none;
+      border-radius:50px;padding:12px 28px;
+      font-size:15px;font-weight:600;cursor:pointer;width:100%">
+      Awesome, thanks!
+    </button>
+  </div>
+</div>
+
+<style>
+  @keyframes rpulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(239,68,68,0.4); }
+    50%      { box-shadow: 0 4px 30px rgba(239,68,68,0.7); }
+  }
+</style>
+
+<script>
+  let rewardedSlot = null;
+
+  // Initialize GAM rewarded slot
+  googletag.cmd.push(function() {
+    rewardedSlot = googletag.defineOutOfPageSlot(
+      GAM_AD_UNIT,
+      googletag.enums.OutOfPageFormat.REWARDED
+    );
+    if (rewardedSlot) {
+      rewardedSlot.addService(googletag.pubads());
+      googletag.pubads().enableSingleRequest();
+      googletag.enableServices();
+
+      // Reward granted — user watched the full ad
+      googletag.pubads().addEventListener('rewardedSlotGranted', function(e) {
+        document.getElementById('popup-msg').textContent = REWARD_MESSAGE;
+        const popup = document.getElementById('reward-popup');
+        popup.style.display = 'flex';
+        // 👉 Add your custom reward logic here
+        // e.g. giveExtraLife(); addCoins(50); unlockLevel();
+      });
+
+      // Ad closed without completing
+      googletag.pubads().addEventListener('rewardedSlotClosed', function() {
+        document.getElementById('reward-btn').disabled = false;
+      });
+    }
+  });
+
+  function showRewardedAd() {
+    if (!rewardedSlot) {
+      alert('Ad not ready yet, please try again.');
+      return;
+    }
+    document.getElementById('reward-btn').disabled = true;
+    googletag.cmd.push(function() {
+      googletag.display(rewardedSlot);
+    });
+  }
+
+  function closePopup() {
+    document.getElementById('reward-popup').style.display = 'none';
+    document.getElementById('reward-btn').disabled = false;
+  }
+</script>
+
+
         <div class="aside_pat">
             <h2><a href="../more/3.html">Hot Games <i class="iconfont icon-youjiantou"></i></a></h2>
             <ul>
