@@ -756,132 +756,221 @@ function showTip(url, type) {
   REPLACE THESE 3 VALUES
 ================================ -->
 <script>
-  const GAM_NETWORK_CODE = '23067166619';   // e.g. '12345678'
   const GAM_AD_UNIT      = '/23067166619/REWARD'; // e.g. '/12345678/rewarded_game'
   const REWARD_MESSAGE   = '🎁 Cogratulation! You earned a bonus point!'; // shown after ad completes
+  const MAX_ADS        = 3;
+  const COOLDOWN_SECS  = 60;
 </script>
 
 
-<!-- Sticky Reward Button -->
-<button id="reward-btn" onclick="showRewardedAd()">
-  🎁 Earn Reward
+<!-- Gift Button -->
+<button id="reward-btn" onclick="showRewardedAd()" aria-label="Earn Reward">
+  <div class="gift-icon-wrap">🎁</div>
+  <span class="gift-label">Earn Reward</span>
 </button>
 
+<!-- Cooldown Ring -->
+<div id="cooldown-wrap">
+  <div class="cooldown-ring">
+    <svg viewBox="0 0 56 56" width="56" height="56">
+      <circle class="ring-bg" cx="28" cy="28" r="26"/>
+      <circle class="ring-fill" id="ring-fill" cx="28" cy="28" r="26"/>
+    </svg>
+    <div class="cooldown-inner" id="cooldown-num">60</div>
+  </div>
+  <span class="gift-label" style="color:#ef4444">Come back soon</span>
+</div>
+
+<!-- Loader Overlay -->
+<div id="ad-loader">
+  <div class="spinner"></div>
+  <div class="loader-text">Loading your ad...</div>
+</div>
+
 <!-- Reward Popup -->
-<div id="reward-popup" style="
-  display:none; position:fixed; inset:0;
-  background:rgba(0,0,0,0.75); z-index:99999;
-  align-items:center; justify-content:center;
-  font-family:inherit; padding:16px; box-sizing:border-box;">
-  <div style="background:#fff; border-radius:16px;
-    padding:36px 28px; width:100%; max-width:300px;
-    text-align:center; box-sizing:border-box;">
-    <div style="font-size:48px;margin-bottom:12px">🏆</div>
-    <h2 style="margin:0 0 8px;font-size:20px">Reward Unlocked!</h2>
-    <p id="popup-msg" style="margin:0 0 20px;color:#666;font-size:15px"></p>
-    <button onclick="closePopup()" style="
-      background:#f59e0b;color:#fff;border:none;
-      border-radius:50px;padding:14px 28px;
-      font-size:15px;font-weight:600;
-      cursor:pointer;width:100%;font-family:inherit;">
-      Awesome, thanks!
-    </button>
+<div id="reward-popup">
+  <div class="popup-box">
+    <div class="trophy">🏆</div>
+    <h2>Reward Unlocked!</h2>
+    <p id="popup-msg"></p>
+    <button onclick="closePopup()" class="claim-btn">Awesome, thanks!</button>
   </div>
 </div>
 
 <style>
-  /* Base button styles */
   #reward-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
+    position: fixed; bottom: 24px; right: 24px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    z-index: 9999; padding: 0;
+  }
+  .gift-icon-wrap {
+    width: 60px; height: 60px; border-radius: 50%;
     background: linear-gradient(135deg, #f59e0b, #ef4444);
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 14px 22px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    z-index: 9999;
-    box-shadow: 0 4px 20px rgba(239,68,68,0.4);
-    animation: rpulse 2s infinite;
-    font-family: inherit;
-    /* Prevent text overflow on small screens */
-    white-space: nowrap;
-    max-width: calc(100vw - 32px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    animation: giftpulse 2s infinite;
   }
-  #reward-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    animation: none;
+  .gift-label {
+    font-size: 11px; font-weight: 700; color: #f59e0b;
+    font-family: inherit; white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
   }
-
-  /* Mobile fix — larger tap area + iPhone home bar safe zone */
+  @keyframes giftpulse {
+    0%,100% { box-shadow: 0 4px 16px rgba(239,68,68,0.4); transform: scale(1); }
+    50%      { box-shadow: 0 4px 28px rgba(239,68,68,0.7); transform: scale(1.08); }
+  }
+  #cooldown-wrap {
+    display: none; position: fixed; bottom: 24px; right: 24px;
+    flex-direction: column; align-items: center;
+    gap: 5px; z-index: 9999;
+  }
+  .cooldown-ring { position: relative; width: 60px; height: 60px; }
+  .cooldown-ring svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+  .ring-bg   { fill: none; stroke: rgba(239,68,68,0.2); stroke-width: 3; }
+  .ring-fill {
+    fill: none; stroke: #ef4444; stroke-width: 3;
+    stroke-linecap: round; stroke-dasharray: 163;
+    transition: stroke-dashoffset 1s linear;
+  }
+  .cooldown-inner {
+    position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: #ef4444;
+  }
+  #ad-loader {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 99998;
+    align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(255,255,255,0.15);
+    border-top-color: #f59e0b; border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .loader-text { color: #fff; font-size: 14px; opacity: 0.8; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #reward-popup {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.78); z-index: 99999;
+    align-items: center; justify-content: center;
+    padding: 16px; box-sizing: border-box;
+  }
+  .popup-box {
+    background: #fff; border-radius: 16px;
+    padding: 36px 28px; width: 100%; max-width: 300px;
+    text-align: center; box-sizing: border-box;
+  }
+  .popup-box .trophy { font-size: 48px; margin-bottom: 12px; }
+  .popup-box h2  { margin: 0 0 8px; font-size: 20px; color: #111; }
+  .popup-box p   { margin: 0 0 20px; color: #666; font-size: 14px; }
+  .claim-btn {
+    background: #f59e0b; color: #fff; border: none;
+    border-radius: 50px; padding: 14px 28px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; width: 100%; font-family: inherit;
+  }
   @media (max-width: 480px) {
-    #reward-btn {
+    #reward-btn, #cooldown-wrap {
       bottom: max(16px, env(safe-area-inset-bottom, 16px));
       right: 16px;
-      padding: 12px 18px;
-      font-size: 14px;
-      box-shadow: 0 4px 16px rgba(239,68,68,0.5);
     }
-  }
-
-  @keyframes rpulse {
-    0%,100% { box-shadow: 0 4px 20px rgba(239,68,68,0.4); }
-    50%      { box-shadow: 0 4px 30px rgba(239,68,68,0.7); }
+    .gift-icon-wrap { width: 52px; height: 52px; font-size: 24px; }
   }
 </style>
 
 <script>
-  let rewardedSlot = null;
+  let rewardedSlot  = null;
+  let adsThisSession = 0;
+  let cooldownTimer  = null;
 
   googletag.cmd.push(function() {
     rewardedSlot = googletag.defineOutOfPageSlot(
       GAM_AD_UNIT,
       googletag.enums.OutOfPageFormat.REWARDED
     );
-    if (rewardedSlot) {
-      rewardedSlot.addService(googletag.pubads());
-      googletag.pubads().enableSingleRequest();
-      googletag.enableServices();
+    if (!rewardedSlot) return;
 
-      // User watched full ad → grant reward
-      googletag.pubads().addEventListener('rewardedSlotGranted', function() {
-        document.getElementById('popup-msg').textContent = REWARD_MESSAGE;
-        const popup = document.getElementById('reward-popup');
-        popup.style.display = 'flex';
-        // 👉 Your reward logic here
-      });
+    rewardedSlot.addService(googletag.pubads());
+    googletag.pubads().enableSingleRequest();
+    googletag.enableServices();
 
-      // User closed ad without finishing
-      googletag.pubads().addEventListener('rewardedSlotClosed', function() {
-        document.getElementById('reward-btn').disabled = false;
-      });
-    }
+    // ✅ Ad fully watched — grant reward
+    googletag.pubads().addEventListener('rewardedSlotGranted', function() {
+      hideLoader();
+      adsThisSession++;
+      document.getElementById('popup-msg').textContent = REWARD_MSG;
+      document.getElementById('reward-popup').style.display = 'flex';
+      // 👉 Add your custom reward logic here
+    });
+
+    // ❌ Ad closed without finishing
+    googletag.pubads().addEventListener('rewardedSlotClosed', function() {
+      hideLoader();
+      if (adsThisSession < MAX_ADS) startCooldown();
+      else hideButtonPermanently();
+    });
+
+    // Ad ready to display — hide loader, show ad
+    googletag.pubads().addEventListener('slotRenderEnded', function(e) {
+      if (e.slot === rewardedSlot) hideLoader();
+    });
   });
 
   function showRewardedAd() {
-    if (!rewardedSlot) {
-      alert('Ad not ready, please try again.');
-      return;
-    }
-    document.getElementById('reward-btn').disabled = true;
+    if (adsThisSession >= MAX_ADS) { hideButtonPermanently(); return; }
+    if (!rewardedSlot) { alert('Ad not ready, try again.'); return; }
+    showLoader();
     googletag.cmd.push(function() {
       googletag.display(rewardedSlot);
     });
   }
 
+  function showLoader() {
+    document.getElementById('reward-btn').style.display    = 'none';
+    document.getElementById('cooldown-wrap').style.display = 'none';
+    document.getElementById('ad-loader').style.display     = 'flex';
+  }
+  function hideLoader() {
+    document.getElementById('ad-loader').style.display = 'none';
+  }
+
+  function startCooldown() {
+    if (adsThisSession >= MAX_ADS) { hideButtonPermanently(); return; }
+    let secs = COOLDOWN_SECS;
+    const circumference = 163;
+    document.getElementById('reward-btn').style.display    = 'none';
+    document.getElementById('cooldown-wrap').style.display = 'flex';
+    document.getElementById('cooldown-num').textContent    = secs;
+    document.getElementById('ring-fill').style.strokeDashoffset = 0;
+
+    cooldownTimer = setInterval(function() {
+      secs--;
+      document.getElementById('cooldown-num').textContent = secs;
+      const offset = circumference * (1 - secs / COOLDOWN_SECS);
+      document.getElementById('ring-fill').style.strokeDashoffset = offset;
+      if (secs <= 0) {
+        clearInterval(cooldownTimer);
+        document.getElementById('cooldown-wrap').style.display = 'none';
+        document.getElementById('reward-btn').style.display    = 'flex';
+      }
+    }, 1000);
+  }
+
+  function hideButtonPermanently() {
+    document.getElementById('reward-btn').style.display    = 'none';
+    document.getElementById('cooldown-wrap').style.display = 'none';
+  }
+
   function closePopup() {
     document.getElementById('reward-popup').style.display = 'none';
-    document.getElementById('reward-btn').disabled = false;
+    if (adsThisSession >= MAX_ADS) hideButtonPermanently();
+    else startCooldown();
   }
 </script>
-
 
         <div class="aside_pat">
             <h2><a href="../more/3.html">Hot Games <i class="iconfont icon-youjiantou"></i></a></h2>
