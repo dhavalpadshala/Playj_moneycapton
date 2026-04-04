@@ -417,28 +417,7 @@ function showTip(url, type) {
 </style>
 <div class="get_game">
             <h2>Get The Game</h2>
-            <nav>
-                                <a onclick="return handleReward(event)" href="https://play.google.com/store/apps/details?id=com.kongregate.mobile.run.google&amp;hl=zh&amp;gl=US" target="_blank">
-                    <i class="iconfont icon-a-GooglePlaylogo"></i>
-                    <dl>
-                        <dt>Get it From Google Play
-                                                        (Free)
-                                                    </dt>
-                        <dd>Link Provided by Google Play</dd>
-                    </dl>
-                </a>
-                                <a href="https://apps.apple.com/us/app/run/id907239855" target="_blank">
-                    <i class="iconfont icon-apple"></i>
-                    <dl>
-                        <dt>Get it From App Store
-                                                        (Free)
-                                                    </dt>
-                        <dd>Link Provided by App Store</dd>
-                    </dl>
-                </a>
-                            </nav>
-        </div>
-        <div class="verified">
+<div class="verified">
             <dl>
                 <dt>
                     <svg class="icon" aria-hidden="true">
@@ -451,17 +430,7 @@ function showTip(url, type) {
                 </dd>
             </dl>
         </div>
-        <div class="desc_pat">
-            <h2 class="container category_name">Description</h2>
-            <div class="desc_box">
-                <div class="des">
-                    <p>
-                                                Run is a classic browser-based 3D running game originally designed and uploaded to the Kongregate platform by developer Joseph Cloutier, marking the beginning of its widespread popularity. Kongregate is a community and platform that aggregates independent games, with many popular Flash mini-games gaining mainstream attention through it. Run has become one of the most representative and enduring titles among them. It quickly amassed a large fan base thanks to its minimalist art style and unique gameplay, and its challenging levels and addictive rhythm have made it an indispensable part of many players' childhood or student days.<br>Visually, Run's design is extremely minimalist. The background is a vast universe, the character is a gray geometric figure, and the running path is a suspended tunnel made of cubic modules. This design exudes a strong sci-fi aesthetic while avoiding visual distractions, allowing players to immediately focus on the game's rhythmic movement. While Run may initially appear to be a simple “jump grid” mini-game, what truly captivates players is its ingenious combination of spatial geometry and reaction mechanics.<br>The game's basic controls consist of three directional keys: left and right keys to move the character, and the spacebar to jump (sometimes the up arrow key can also be used to jump). At first glance, these controls seem deceptively simple, but once you begin playing, you'll discover that the game's depth extends far beyond its surface. One of Run's core mechanics is “rotating walls”: when the character approaches a wall adjacent to a pipe and continues moving in that direction, the screen rotates, transforming that side of the wall into new ground. This mechanism places players in a three-dimensional space with no restrictions on up, down, left, or right, allowing running to occur on any wall surface. Each rotation demands lightning-fast reactions and precise spatial judgment.<br>This feature grants Run an extremely high degree of operational freedom but also presents significant challenges. The game's levels gradually escalate in difficulty, starting with simple gap jumps and later introducing complex obstacles such as missing walls, consecutive collapses, time-limited jump points, and suddenly breaking paths, forcing players to repeatedly adjust their rhythm and experiment with new routes. Some levels even require combining multiple rotations with consecutive jumps, completing the crossing in a manner reminiscent of “aerial dance.” Although failure results in the character falling directly and requiring a retry, Run's quick restart mechanism allows players to seamlessly challenge again without any extra loading or waiting time. This is one of the reasons it is so addictive: you will keep challenging yourself over and over until you successfully reach the end.<br>Run's viral success on Kongregate isn't just due to its fun gameplay but also its rich content design. Shortly after the original Run was released, Joseph Cloutier launched Run 2 and Run 3, introducing new level structures, more complex map generation logic, and multiple selectable characters. In Run 3, players can even unlock “Exploration Mode,” traversing a larger cosmic map to challenge hidden levels, unlock new routes, and advance a simple yet engaging storyline: the protagonist is searching for a new home in the cosmos. This iteration of the game no longer confines levels to linear paths but instead constructs an entire star map system, where players must enter branch paths from the main road to gradually unlock the entire cosmic map.<br>Another element that enhances the game's depth is the character system. In Run 2 and Run 3, players are no longer limited to the initial “Runner” character but can unlock multiple characters with special abilities, such as the “Skater,” who jumps farther but is harder to control; or the “Lizard,” which has the ability to descend slowly, making it easier to control airborne stay time; or the Bunny and Student, among others. Each character has slightly different physical attributes and movement inertia, making them suitable for different styles of levels and challenge routes. This differentiation adds strategic depth and enhances the game's replayability—you can repeatedly challenge the same level with different characters, experimenting to find the most efficient, stable, or visually stunning way to clear it.<br>It is worth noting that the Kongregate platform also played a significant role in the spread of Run. Kongregate not only provides a review, rating, and ranking system but also features an “achievement system” that encourages players to earn badge rewards by completing specific objectives. These incentive mechanisms keep the Run player community vibrant, with many players not only aiming to clear levels but also competing with others in terms of speed, strategy, and skill. Additionally, since Kongregate encourages developers to upload original Flash works, Run has inspired many independent developers to experiment with similar gameplay concepts.<br>With Flash officially discontinued in 2020, the Run series faced a platform technology transition. However, the developers promptly converted the game to an HTML5 version, ensuring it could continue running on modern browsers. Mobile ports were also released on other platforms, allowing a new generation of players to experience this classic title. Notably, the HTML5 version of Run 3 is still available for free play on platforms like Kongregate or Coolmath Games, maintaining a stable player base and a vibrant community discussion atmosphere.<br>Although Run appears visually simple, it stands out as a representative work of the web game era thanks to its ingenious level design, rhythmically engaging gameplay, and innovative spatial mechanics. With its extremely low technical barrier and high challenge depth, it has captivated countless players, offering both the thrill of fast-paced action and the joy of skill progression through repeated practice and failure. For many, it is not just a game but a cherished memory of perseverance, focus, and immersion. Even years later, it can still evoke that spirit of running to the end and never giving up with the simplest of means.                                            </p>
-                </div>
-            </div>
-            <a href="javascript:;"></a>
-        </div>
-        <div class="banner_ad">
+                <div class="banner_ad" id="getgamead">
                 <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
             <script>
                 window.googletag = window.googletag || {cmd: []};
@@ -490,6 +459,41 @@ function showTip(url, type) {
                 </script>
             </div>
         </div>
+            <nav>
+                                <a onclick="return handleReward(event)" href="https://play.google.com/store/apps/details?id=com.kongregate.mobile.run.google&amp;hl=zh&amp;gl=US" target="_blank">
+                    <i class="iconfont icon-a-GooglePlaylogo"></i>
+                    <dl>
+                        <dt>Get it From Google Play
+                                                        (Free)
+                                                    </dt>
+                        <dd>Link Provided by Google Play</dd>
+                    </dl>
+                </a>
+                                <a href="https://apps.apple.com/us/app/run/id907239855" target="_blank">
+                    <i class="iconfont icon-apple"></i>
+                    <dl>
+                        <dt>Get it From App Store
+                                                        (Free)
+                                                    </dt>
+                        <dd>Link Provided by App Store</dd>
+                    </dl>
+                </a>
+                            </nav>
+        </div>
+         <div class="verified">
+            
+        </div>
+        <div class="desc_pat">
+            <h2 class="container category_name">Description</h2>
+            <div class="desc_box">
+                <div class="des">
+                    <p>
+                                                Run is a classic browser-based 3D running game originally designed and uploaded to the Kongregate platform by developer Joseph Cloutier, marking the beginning of its widespread popularity. Kongregate is a community and platform that aggregates independent games, with many popular Flash mini-games gaining mainstream attention through it. Run has become one of the most representative and enduring titles among them. It quickly amassed a large fan base thanks to its minimalist art style and unique gameplay, and its challenging levels and addictive rhythm have made it an indispensable part of many players' childhood or student days.<br>Visually, Run's design is extremely minimalist. The background is a vast universe, the character is a gray geometric figure, and the running path is a suspended tunnel made of cubic modules. This design exudes a strong sci-fi aesthetic while avoiding visual distractions, allowing players to immediately focus on the game's rhythmic movement. While Run may initially appear to be a simple “jump grid” mini-game, what truly captivates players is its ingenious combination of spatial geometry and reaction mechanics.<br>The game's basic controls consist of three directional keys: left and right keys to move the character, and the spacebar to jump (sometimes the up arrow key can also be used to jump). At first glance, these controls seem deceptively simple, but once you begin playing, you'll discover that the game's depth extends far beyond its surface. One of Run's core mechanics is “rotating walls”: when the character approaches a wall adjacent to a pipe and continues moving in that direction, the screen rotates, transforming that side of the wall into new ground. This mechanism places players in a three-dimensional space with no restrictions on up, down, left, or right, allowing running to occur on any wall surface. Each rotation demands lightning-fast reactions and precise spatial judgment.<br>This feature grants Run an extremely high degree of operational freedom but also presents significant challenges. The game's levels gradually escalate in difficulty, starting with simple gap jumps and later introducing complex obstacles such as missing walls, consecutive collapses, time-limited jump points, and suddenly breaking paths, forcing players to repeatedly adjust their rhythm and experiment with new routes. Some levels even require combining multiple rotations with consecutive jumps, completing the crossing in a manner reminiscent of “aerial dance.” Although failure results in the character falling directly and requiring a retry, Run's quick restart mechanism allows players to seamlessly challenge again without any extra loading or waiting time. This is one of the reasons it is so addictive: you will keep challenging yourself over and over until you successfully reach the end.<br>Run's viral success on Kongregate isn't just due to its fun gameplay but also its rich content design. Shortly after the original Run was released, Joseph Cloutier launched Run 2 and Run 3, introducing new level structures, more complex map generation logic, and multiple selectable characters. In Run 3, players can even unlock “Exploration Mode,” traversing a larger cosmic map to challenge hidden levels, unlock new routes, and advance a simple yet engaging storyline: the protagonist is searching for a new home in the cosmos. This iteration of the game no longer confines levels to linear paths but instead constructs an entire star map system, where players must enter branch paths from the main road to gradually unlock the entire cosmic map.<br>Another element that enhances the game's depth is the character system. In Run 2 and Run 3, players are no longer limited to the initial “Runner” character but can unlock multiple characters with special abilities, such as the “Skater,” who jumps farther but is harder to control; or the “Lizard,” which has the ability to descend slowly, making it easier to control airborne stay time; or the Bunny and Student, among others. Each character has slightly different physical attributes and movement inertia, making them suitable for different styles of levels and challenge routes. This differentiation adds strategic depth and enhances the game's replayability—you can repeatedly challenge the same level with different characters, experimenting to find the most efficient, stable, or visually stunning way to clear it.<br>It is worth noting that the Kongregate platform also played a significant role in the spread of Run. Kongregate not only provides a review, rating, and ranking system but also features an “achievement system” that encourages players to earn badge rewards by completing specific objectives. These incentive mechanisms keep the Run player community vibrant, with many players not only aiming to clear levels but also competing with others in terms of speed, strategy, and skill. Additionally, since Kongregate encourages developers to upload original Flash works, Run has inspired many independent developers to experiment with similar gameplay concepts.<br>With Flash officially discontinued in 2020, the Run series faced a platform technology transition. However, the developers promptly converted the game to an HTML5 version, ensuring it could continue running on modern browsers. Mobile ports were also released on other platforms, allowing a new generation of players to experience this classic title. Notably, the HTML5 version of Run 3 is still available for free play on platforms like Kongregate or Coolmath Games, maintaining a stable player base and a vibrant community discussion atmosphere.<br>Although Run appears visually simple, it stands out as a representative work of the web game era thanks to its ingenious level design, rhythmically engaging gameplay, and innovative spatial mechanics. With its extremely low technical barrier and high challenge depth, it has captivated countless players, offering both the thrill of fast-paced action and the joy of skill progression through repeated practice and failure. For many, it is not just a game but a cherished memory of perseverance, focus, and immersion. Even years later, it can still evoke that spirit of running to the end and never giving up with the simplest of means.                                            </p>
+                </div>
+            </div>
+            <a href="javascript:;"></a>
+        </div>
+ 
         <div class="walkthrough">
             <div class="walkthrough_box">
                 <div class="swiper-wrapper">
